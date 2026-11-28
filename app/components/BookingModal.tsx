@@ -32,7 +32,7 @@ const planPricing: Record<string, { basePrice: number; baseDays: number; extraDa
 const getDefaultEndDate = (planName: string, startStr: string) => {
   const pricing = planPricing[planName] || planPricing["Flex"];
   const start = new Date(startStr);
-  start.setDate(start.getDate() + pricing.baseDays);
+  start.setDate(start.getDate() + Math.max(0, pricing.baseDays - 1));
   const yyyy = start.getFullYear();
   const mm = String(start.getMonth() + 1).padStart(2, '0');
   const dd = String(start.getDate()).padStart(2, '0');
@@ -42,8 +42,10 @@ const getDefaultEndDate = (planName: string, startStr: string) => {
 const getRentalDays = (start: string, end: string) => {
   const sDate = new Date(start);
   const eDate = new Date(end);
+  sDate.setHours(0, 0, 0, 0);
+  eDate.setHours(0, 0, 0, 0);
   const diffTime = eDate.getTime() - sDate.getTime();
-  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+  const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24)) + 1;
   return diffDays > 0 ? diffDays : 1;
 };
 
@@ -106,7 +108,7 @@ export default function BookingModal({
     // Maintain the same duration when start date shifts
     const currentDuration = getRentalDays(startDate, endDate);
     const start = new Date(newStart);
-    start.setDate(start.getDate() + currentDuration);
+    start.setDate(start.getDate() + Math.max(0, currentDuration - 1));
     const yyyy = start.getFullYear();
     const mm = String(start.getMonth() + 1).padStart(2, '0');
     const dd = String(start.getDate()).padStart(2, '0');
@@ -304,6 +306,10 @@ I agree to the T&C (USD 50 / IDR 500k cash deposit returned upon complete item r
                     className="w-full px-3 py-2 rounded-xl border border-neutral-200 text-xs text-neutral-900 focus:border-neutral-950 outline-none bg-white"
                   />
                 </div>
+                <div className="sm:col-span-2 flex items-center justify-between text-[10px] text-neutral-500 bg-neutral-50 px-2.5 py-1.5 rounded-lg border border-neutral-100">
+                  <span>*Hitungan sewa per tanggal kalender (12 jam/hari)</span>
+                  <span className="font-semibold text-neutral-700">{days} Hari Sewa</span>
+                </div>
               </div>
 
               {/* Pickup Location Toggle */}
@@ -407,7 +413,9 @@ I agree to the T&C (USD 50 / IDR 500k cash deposit returned upon complete item r
               <div className="p-4 bg-[#F7FEE7] rounded-2xl border border-[#D9F99D] space-y-1.5">
                 <div className="flex justify-between items-center text-xs text-neutral-600">
                   <span>Rental Duration:</span>
-                  <span className="font-semibold text-neutral-950">{days} {days === 1 ? "Day" : "Days"}</span>
+                  <span className="font-semibold text-neutral-950">
+                    {days} {days === 1 ? "Day" : "Days"} <span className="text-[10px] font-normal text-neutral-500">(12 jam/hari)</span>
+                  </span>
                 </div>
                 <div className="flex justify-between items-center text-xs text-neutral-600">
                   <span>Plan:</span>

@@ -209,8 +209,8 @@ export default function TermsModal({ isOpen, onClose }: TermsModalProps) {
             </div>
             <p className="text-neutral-600 leading-relaxed">
               {lang === "id"
-                ? "Semua paket sewa menyediakan akses kuota 4G/LTE Unlimited tanpa batas kuota harian untuk penggunaan normal liburan, kerja remote, streaming, dan navigasi. Harap menjaga modem terhindar dari air laut, benturan keras, atau panas ekstrem."
-                : "All rental plans feature unlimited high-speed 4G/LTE multi-carrier data for seamless travel, remote work, HD streaming, and navigation. Please keep devices protected from water, sand, and extreme heat."}
+                ? "Semua paket sewa menyediakan akses kuota 4G/LTE Unlimited tanpa batas kuota harian untuk penggunaan normal liburan, kerja remote, streaming, dan navigasi. Perhitungan sewa dihitung per hari/tanggal kalender (12 jam/hari pemakaian). Pengembalian pada tanggal berikutnya dihitung hari sewa baru. Harap menjaga modem terhindar dari air laut, benturan keras, atau panas ekstrem."
+                : "All rental plans feature unlimited high-speed 4G/LTE multi-carrier data for seamless travel, remote work, HD streaming, and navigation. Rental duration is calculated on a per-calendar-day basis (12 hours/day). Returning on the next calendar date counts as a new rental day. Please keep devices protected from water, sand, and extreme heat."}
             </p>
           </div>
         </div>
